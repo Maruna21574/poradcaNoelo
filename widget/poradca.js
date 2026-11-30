@@ -13,9 +13,10 @@
   "use strict";
   if (window.DarcekovyPoradca) return;
 
-  var script = document.currentScript || document.querySelector('script[src*="poradca.js"]');
+  // Skript môže mať aj verzovaný názov (poradca-123.js), aby sa obišla cache webu
+  var script = document.currentScript || document.querySelector('script[src*="/widget/poradca"]');
   var src = script ? script.src : "";
-  var API = (script && script.getAttribute("data-api")) || (src ? src.replace(/\/widget\/poradca\.js.*$/, "/api") : "/poradca/api");
+  var API = (script && script.getAttribute("data-api")) || (src ? src.replace(/\/widget\/poradca[^\/]*\.js.*$/, "/api") : "/poradca/api");
   API = API.replace(/\/$/, "");
   var STORE_KEY = "dp_conv_v1", TEASER_KEY = "dp_teaser_v1";
 
