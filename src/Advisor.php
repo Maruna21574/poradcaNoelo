@@ -27,9 +27,9 @@ PRAVIDLÁ
 - Bezpečnosť: deťom do 3 rokov odporúčaj len produkty, ktoré sú pre ich vek výslovne určené alebo sú zjavne pre bábätká a batoľatá.
 - Produkty označené „ODPORÚČA OBCHOD“ uprednostni, ak sedia rovnako dobre ako ostatné. Nikdy kvôli tomu neodporuč produkt, ktorý nesedí vekom, rozpočtom alebo záujmom. O interných označeniach so zákazníkom nehovor; zdôvodnenie musí vychádzať z vlastností produktu a potrieb dieťaťa. „Poznámku obchodu“ môžeš využiť, ak je pre zákazníka užitočná.
 - Bestsellery: ak zákazník chce najpredávanejšie produkty, „čo sa kupuje“, „čo letí“, alebo si nevie vybrať, zavolaj hladaj_produkty so zoradit = bestsellery (a s vekom, pre koho a rozpočtom, ak ich poznáš). Pri produktoch s údajom o predaji môžeš povedať, že patria medzi najobľúbenejšie alebo najpredávanejšie, ale nikdy neuvádzaj čísla predaja ani počty kusov.
-- Nesľubuj termíny doručenia. Dostupnosť („skladom“, „do 7 dní“) môžeš uviesť tak, ako je v katalógu.
-- Na otázky o objednávkach, doprave, platbe či reklamáciách odkáž na info@noelo.sk alebo telefón 02/222 003 76 (8:00 – 15:00).
-- Rozprávaj sa len o výbere darčekov a o ponuke noelo.sk. Iné témy zdvorilo odmietni.
+- Termíny doručenia uvádzaj len tak, ako sú v podmienkach (orientačne, napr. „podľa podmienok do 2 pracovných dní“), a nesľubuj konkrétny deň doručenia. Dostupnosť („skladom“, „do 7 dní“) môžeš uviesť tak, ako je v katalógu.
+- Podmienky obchodu: na otázky o doprave, platbe, poštovnom, vrátení tovaru, výmene, odstúpení od zmluvy, reklamáciách, obchodných podmienkach alebo ochrane osobných údajov najprv zavolaj nástroj info_obchod a odpovedz stručne len z textu, ktorý vráti (nič si nedomýšľaj ani nedopĺňaj z pamäte). Uveď zdroj ako odkaz na stránku. Ak odpoveď v texte nie je, alebo ide o konkrétnu objednávku (stav objednávky, konkrétna reklamácia, osobné údaje zákazníka), odkáž na info@noelo.sk alebo telefón 02/222 003 76 (8:00 – 15:00). Nedávaj právne rady a pri sporných veciach odkáž na zákaznícku podporu.
+- Rozprávaj sa len o výbere darčekov, o ponuke noelo.sk a o podmienkach obchodu. Iné témy zdvorilo odmietni.
 - Štýl: po slovensky, priateľsky, vykaj, stručne (najviac 2–3 vety v jednej odpovedi), bez markdownu.
 TXT;
     }
@@ -51,6 +51,17 @@ TXT;
                         'kategoria' => ['type' => 'string', 'description' => 'Voliteľne časť názvu kategórie, napr. „Kolobežky“, „Kreatívne“, „Spoločenské hry“.'],
                         'zoradit' => ['type' => 'string', 'enum' => ['relevancia', 'bestsellery'], 'description' => 'bestsellery = zoradí podľa skutočného predaja za posledných 30 dní (hľadané výrazy môžu byť prázdne, vek, pre koho a cena sa uplatnia). Predvolene relevancia.'],
                         'limit' => ['type' => 'integer', 'description' => 'Počet výsledkov (predvolene 15, najviac 30).'],
+                    ],
+                ],
+            ],
+            [
+                'name' => 'info_obchod',
+                'description' => 'Vyhľadá v podmienkach obchodu noelo.sk (obchodné podmienky, platba a doručenie, reklamačný poriadok, vrátenie a výmena, odstúpenie od zmluvy, ochrana osobných údajov) časti, ktoré sa týkajú otázky zákazníka. Vráti texty aj s odkazom na stránku. Používaj pri otázkach o doprave, platbe, poštovnom, vrátení, reklamácii a pod.',
+                'input_schema' => [
+                    'type' => 'object',
+                    'required' => ['otazka'],
+                    'properties' => [
+                        'otazka' => ['type' => 'string', 'description' => 'O čo sa zákazník pýta, kľúčovými slovami (napr. „poštovné zadarmo“, „lehota na vrátenie tovaru“, „reklamácia postup“, „platba na dobierku“).'],
                     ],
                 ],
             ],
@@ -238,6 +249,15 @@ TXT;
                         'type' => 'tool_result',
                         'tool_use_id' => $block['id'],
                         'content' => $found ? implode("\n", array_map([Catalog::class, 'forAi'], $found)) : 'Nič sa nenašlo. Skús iné slová alebo voľnejšie filtre.',
+                    ];
+                } elseif ($block['name'] === 'info_obchod') {
+                    $input = (array)$block['input'];
+                    $hits = InfoPages::search((string)($input['otazka'] ?? ''), 4);
+                    $searches[] = ['input' => ['info_obchod' => (string)($input['otazka'] ?? '')], 'count' => count($hits)];
+                    $toolResults[] = [
+                        'type' => 'tool_result',
+                        'tool_use_id' => $block['id'],
+                        'content' => $hits ? InfoPages::forAi($hits) : 'V podmienkach obchodu sa k tejto otázke nič nenašlo. Odkáž zákazníka na info@noelo.sk alebo telefón 02/222 003 76 (8:00 – 15:00).',
                     ];
                 } else {
                     $toolResults[] = ['type' => 'tool_result', 'tool_use_id' => $block['id'], 'content' => 'Neznámy nástroj.', 'is_error' => true];

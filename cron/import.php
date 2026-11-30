@@ -27,6 +27,10 @@ if (Sales::enabled()) {
     try { Sales::refresh($log); } catch (Throwable $e) { $log('CHYBA predajov: ' . $e->getMessage()); }
 }
 
+if (InfoPages::due()) {
+    try { $log('Načítavam informácie o obchode (podmienky, doručenie, reklamácie)…'); InfoPages::refresh($log); } catch (Throwable $e) { $log('CHYBA informácií o obchode: ' . $e->getMessage()); }
+}
+
 if (!isset($opts['no-tag'])) {
     $n = Tagger::run((int)($opts['tag-limit'] ?? 2000), $log);
     $log("AI označilo $n produktov.");

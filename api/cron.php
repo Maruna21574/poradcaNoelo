@@ -19,6 +19,9 @@ try {
     if (Sales::due()) {
         try { Sales::refresh($log); } catch (Throwable $e) { $log('CHYBA predajov: ' . $e->getMessage()); }
     }
+    if (InfoPages::due()) {
+        try { InfoPages::refresh($log); } catch (Throwable $e) { $log('CHYBA informácií o obchode: ' . $e->getMessage()); }
+    }
     $n = Tagger::run(120, $log);
     $log("AI označilo $n produktov.");
 } catch (Throwable $e) {

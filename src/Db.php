@@ -7,7 +7,7 @@ declare(strict_types=1);
 final class Db
 {
     private static ?PDO $pdo = null;
-    private const SCHEMA_VERSION = 3;
+    private const SCHEMA_VERSION = 4;
 
     public static function get(): PDO
     {
@@ -39,14 +39,21 @@ final class Db
     {
         $v = (int)$pdo->query('PRAGMA user_version')->fetchColumn();
         if ($v >= self::SCHEMA_VERSION) return;
+        if ($v === 3) {
+            self::migrateV4($pdo);
+            $pdo->exec('PRAGMA user_version = ' . self::SCHEMA_VERSION);
+            return;
+        }
         if ($v === 2) {
             self::migrateV3($pdo);
+            self::migrateV4($pdo);
             $pdo->exec('PRAGMA user_version = ' . self::SCHEMA_VERSION);
             return;
         }
         if ($v === 1) {
             self::migrateV2($pdo);
             self::migrateV3($pdo);
+            self::migrateV4($pdo);
             $pdo->exec('PRAGMA user_version = ' . self::SCHEMA_VERSION);
             return;
         }
@@ -177,7 +184,25 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 SQL);
         self::migrateV2($pdo);
         self::migrateV3($pdo);
+        self::migrateV4($pdo);
         $pdo->exec('PRAGMA user_version = ' . self::SCHEMA_VERSION);
+    }
+
+    /** v4: texty o obchode (podmienky, doprava, reklamácie) pre odpovede poradcu */
+    private static function migrateV4(PDO $pdo): void
+    {
+        $pdo->exec(<<<SQL
+CREATE TABLE IF NOT EXISTS info_chunks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    url TEXT NOT NULL,
+    title TEXT NOT NULL,
+    pos INTEGER NOT NULL,
+    text TEXT NOT NULL,
+    search_text TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_info_url ON info_chunks(url);
+SQL);
     }
 
     /** v3: predaje produktov z databázy e-shopu (bestsellery) */

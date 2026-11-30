@@ -34,6 +34,9 @@ final class Maintenance
             if (time() < $deadline - 12 && Sales::due()) {
                 try { Sales::refresh(); } catch (Throwable $e) { error_log('[poradca] predaje: ' . $e->getMessage()); Settings::set('sales_updated', now()); }
             }
+            if (time() < $deadline - 12 && InfoPages::due()) {
+                try { InfoPages::refresh(); } catch (Throwable $e) { error_log('[poradca] informácie o obchode: ' . $e->getMessage()); Settings::set('info_updated', now()); }
+            }
             if (time() < $deadline - 8 && (string)config('anthropic_api_key') !== '') Tagger::run(40);
         } catch (Throwable $e) {
             error_log('[poradca] údržba: ' . $e->getMessage());

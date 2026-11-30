@@ -166,6 +166,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             redirect(['p' => 'nastavenia'], 'Import zlyhal: ' . $e->getMessage());
         }
     }
+    if ($action === 'refresh_info') {
+        try {
+            @set_time_limit(90);
+            $r = InfoPages::refresh();
+            redirect(['p' => 'nastavenia'], "Informácie o obchode obnovené: {$r['pages']} stránok, {$r['chunks']} častí.");
+        } catch (Throwable $e) {
+            redirect(['p' => 'nastavenia'], 'Obnova informácií o obchode zlyhala: ' . $e->getMessage());
+        }
+    }
     if ($action === 'refresh_sales') {
         try {
             @set_time_limit(90);
@@ -382,6 +391,7 @@ elseif ($page === 'konverzacia'):
 <div class="chat">
 <?php foreach ($msgs->fetchAll() as $m): ?>
   <?php if ($m['role'] === 'assistant'): foreach ((array)json_decode($m['searches_json'], true) as $s): $in = $s['input'] ?? []; ?>
+    <?php if (isset($in['info_obchod'])): ?><div class="search-note">ℹ️ AI hľadala v podmienkach obchodu: „<?= h((string)$in['info_obchod']) ?>“ → <?= (int)($s['count'] ?? 0) ?> častí</div><?php continue; endif; ?>
     <div class="search-note">🔎 AI hľadala: „<?= h((string)($in['hladane_vyrazy'] ?? '(bez výrazov)')) ?>“<?= isset($in['vek']) ? ' · vek ' . h((string)$in['vek']) : '' ?><?= !empty($in['pre']) ? ' · ' . h((string)$in['pre']) : '' ?><?= isset($in['cena_do']) ? ' · do ' . h((string)$in['cena_do']) . ' €' : '' ?> → <?= (int)($s['count'] ?? 0) ?> výsledkov</div>
   <?php endforeach; endif; ?>
   <div class="msg <?= $m['role'] ?>"><?= h($m['content']) ?></div>
@@ -595,6 +605,11 @@ elseif ($page === 'nastavenia'):
     <p>Pripojenie na databázu e-shopu: <span class="badge b-mute">nenastavené</span></p>
     <p class="muted">Bestsellery sa zapnú po vyplnení <code>shop_db</code> v <code>config.php</code> na serveri (najlepšie používateľ len na čítanie).</p>
   <?php endif; ?>
+  <h2 style="margin-top:20px">Informácie o obchode</h2>
+  <?php $in_n = InfoPages::count(); $in_u = Settings::get('info_updated'); ?>
+  <p>Poradca odpovedá na otázky o doprave, platbe, vrátení a reklamáciách z týchto stránok noelo.sk: <b><?= count(InfoPages::pages()) ?></b>. Načítaných častí textu: <b><?= $in_n ?></b> · posledná obnova: <b><?= $in_u ? fmt_date($in_u) : 'ešte neprebehla' ?></b></p>
+  <p class="muted">Texty sa obnovujú automaticky raz za týždeň. Po zmene podmienok na webe ich môžete obnoviť hneď.</p>
+  <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="refresh_info"><button class="btn ghost">Obnoviť informácie o obchode teraz</button></form>
   <h2 style="margin-top:20px">Posledné importy</h2><table><tr><th>Kedy</th><th>Stav</th><th class="num">Produktov</th><th>Feed vygenerovaný</th></tr>
   <?php foreach ($runs as $r): ?><tr><td><?= fmt_date($r['started_at']) ?></td><td><span class="badge <?= $r['status'] === 'ok' ? 'b-ok' : ($r['status'] === 'error' ? 'b-un' : 'b-mute') ?>"><?= h($r['status']) ?></span></td><td class="num"><?= (int)$r['total'] ?></td><td><?= fmt_date($r['feed_last_modified']) ?></td></tr>
   <?php if ($r['message']): ?><tr><td colspan="4" class="muted" style="font-size:12.5px"><?= h($r['message']) ?></td></tr><?php endif; ?><?php endforeach; ?>
