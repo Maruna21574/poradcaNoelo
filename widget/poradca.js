@@ -96,9 +96,10 @@
       '.dp-inline form{display:flex;gap:10px;max-width:620px}.dp-inline input{flex:1;min-width:0;border:1px solid #e6d9d2;background:#fff;border-radius:6px;padding:12px 14px;font:14px Poppins,system-ui,sans-serif;color:#685f52;outline:none}' +
       '.dp-inline .go{background:var(--dpa);color:#fff;border:0;border-radius:6px;padding:0 20px;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}.dp-inline .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
       /* mobil: kompaktný banner – ikona a nadpis v jednom riadku, pole a tlačidlo pod sebou, návrhy ako posuvný riadok */
-      '@media(max-width:760px){.dp-inline{grid-template-columns:auto 1fr;gap:10px 14px;padding:18px 16px;margin:20px 12px;border-radius:16px}' +
-      '.dp-inline .bd{display:contents}.dp-inline .ico{width:48px;height:48px;font-size:24px;grid-row:1;grid-column:1;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}' +
-      '.dp-inline h2{grid-row:1;grid-column:2;font-size:19px;line-height:1.25}.dp-inline p,.dp-inline form,.dp-inline .chips{grid-column:1/-1}.dp-inline p{margin:0;font-size:13.5px;line-height:1.45}' +
+      '@media(max-width:760px){.dp-inline{grid-template-columns:auto 1fr;gap:8px 12px;padding:16px 14px;margin:20px 12px;border-radius:16px}' +
+      '.dp-inline .bd{display:contents}.dp-inline .ico{width:44px;height:44px;font-size:22px;grid-row:1/3;grid-column:1;align-self:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}' +
+      '.dp-inline h2{grid-row:1;grid-column:2;font-size:16px;line-height:1.25;align-self:end}.dp-inline p{grid-row:2;grid-column:2;margin:0;font-size:12.5px;line-height:1.4;align-self:start}' +
+      '.dp-inline form,.dp-inline .chips{grid-column:1/-1}' +
       '.dp-inline form{flex-direction:column;max-width:none;gap:8px}.dp-inline input{font-size:16px;padding:13px 14px}.dp-inline .go{width:100%;padding:13px 20px;border-radius:8px}' +
       '.dp-inline .chips{flex-wrap:nowrap;overflow-x:auto;margin:2px -16px 0;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dp-inline .chips::-webkit-scrollbar{display:none}.dp-inline .chips .dp-chip{flex:none;white-space:nowrap}}' +
       /* mobil: chat na celú obrazovku, písmo 16 px v poli (iPhone nepribližuje), bezpečné okraje, návrhy v jednom riadku */
