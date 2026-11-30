@@ -90,24 +90,24 @@
       '.dp-f button{flex:none;background:var(--dpa);color:#fff;border:0;border-radius:999px;padding:0 16px;font:600 13px Poppins,system-ui,sans-serif;cursor:pointer}.dp-f button:disabled{opacity:.5}' +
       '.dp-note{font-size:11px;color:#a59c90;text-align:center;padding:0 12px 8px;background:#fff}' +
       /* vložený blok „Neviete, čo darovať?“ */
-      '.dp-inline{max-width:1040px;margin:40px auto 10px;border-radius:18px;background:linear-gradient(105deg,#fff4f4 0%,#ecfbf9 100%);border:1px solid #f4dcdc;padding:28px 34px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;color:#685f52}' +
+      '.dp-inline{max-width:1040px;margin:40px auto 10px;border-radius:18px;background:linear-gradient(105deg,#fff4f4 0%,#ecfbf9 100%);border:1px solid #f4dcdc;padding:28px 34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center;color:#685f52;overflow:hidden}.dp-inline .bd{min-width:0}.dp-inline form{min-width:0}.dp-inline input,.dp-inline .go{-webkit-appearance:none;appearance:none}' +
       '.dp-inline .ico{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:44px;box-shadow:0 8px 24px -10px rgba(0,0,0,.25)}' +
       '.dp-inline h2{margin:0;color:var(--dpm);font-weight:600;font-size:24px;line-height:1.3}.dp-inline p{margin:4px 0 14px;font-size:14px}' +
       '.dp-inline form{display:flex;gap:10px;max-width:620px}.dp-inline input{flex:1;min-width:0;border:1px solid #e6d9d2;background:#fff;border-radius:6px;padding:12px 14px;font:14px Poppins,system-ui,sans-serif;color:#685f52;outline:none}' +
       '.dp-inline .go{background:var(--dpa);color:#fff;border:0;border-radius:6px;padding:0 20px;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}.dp-inline .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
       /* mobil: kompaktný banner – ikona a nadpis v jednom riadku, pole a tlačidlo pod sebou, návrhy ako posuvný riadok */
-      '@media(max-width:760px){.dp-inline{grid-template-columns:auto 1fr;gap:8px 12px;padding:16px 14px;margin:20px 12px;border-radius:16px}' +
+      '@media(max-width:760px){.dp-inline{grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:16px 14px;margin:20px 12px;border-radius:16px}' +
       '.dp-inline .bd{display:contents}.dp-inline .ico{width:44px;height:44px;font-size:22px;grid-row:1/3;grid-column:1;align-self:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}' +
       '.dp-inline h2{grid-row:1;grid-column:2;font-size:16px;line-height:1.25;align-self:end}.dp-inline p{grid-row:2;grid-column:2;margin:0;font-size:12.5px;line-height:1.4;align-self:start}' +
       '.dp-inline form,.dp-inline .chips{grid-column:1/-1}' +
-      '.dp-inline form{flex-direction:column;max-width:none;gap:8px}.dp-inline input{font-size:16px;padding:13px 14px}.dp-inline .go{width:100%;padding:13px 20px;border-radius:8px}' +
-      '.dp-inline .chips{flex-wrap:nowrap;overflow-x:auto;margin:2px -16px 0;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dp-inline .chips::-webkit-scrollbar{display:none}.dp-inline .chips .dp-chip{flex:none;white-space:nowrap}}' +
+      '.dp-inline form{flex-direction:column;max-width:none;width:100%;gap:8px}.dp-inline input{width:100%;max-width:100%;font-size:16px;padding:13px 14px}.dp-inline .go{width:100%;padding:13px 20px;border-radius:8px}' +
+      '.dp-inline .chips{flex-wrap:wrap;gap:6px;margin:2px 0 0;min-width:0}.dp-inline .chips .dp-chip{font-size:12px;padding:6px 11px;max-width:100%;overflow-wrap:anywhere;text-align:left}}' +
       /* mobil: chat na celú obrazovku, písmo 16 px v poli (iPhone nepribližuje), bezpečné okraje, návrhy v jednom riadku */
       '@media(max-width:480px){.dp-pn{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0;border:0}' +
       '.dp-teaser{max-width:calc(100vw - 30px)}.dp-fab{padding:11px 16px 11px 12px;font-size:13.5px}.dp-pn.open~.dp-fab{display:none}' +
       '.dp-h{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px))}.dp-h button{padding:10px 12px;font-size:15px}' +
       '.dp-m{max-width:92%;font-size:14px}.dp-rc img{width:72px;height:72px}.dp-rc .kup{padding:7px 12px}' +
-      '.dp-q{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dp-q::-webkit-scrollbar{display:none}.dp-chip{flex:none;white-space:nowrap;padding:7px 13px}' +
+      '.dp-q{flex-wrap:wrap;gap:6px}.dp-chip{max-width:100%;padding:6px 12px;font-size:12.5px;text-align:left}' +
       '.dp-f input{font-size:16px;padding:11px 14px}.dp-f button{padding:0 18px}.dp-note{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}';
   }
 
