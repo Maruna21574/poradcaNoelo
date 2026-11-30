@@ -61,7 +61,8 @@
     var pos = D.position, ox = Math.max(0, D.offsetX | 0), oy = Math.max(0, D.offsetY | 0);
     var top = pos.indexOf("top") > -1, left = pos.indexOf("left") > -1;
     var h = left ? "left:" + ox + "px;" : "right:" + ox + "px;";
-    var fabV = top ? "top:" + oy + "px;" : "bottom:" + oy + "px;";
+    // dole nad „bezpečnou zónou“ telefónu (lišta iPhonu), s náhradou pre staršie prehliadače
+    var fabV = top ? "top:" + oy + "px;" : "bottom:" + oy + "px;bottom:calc(" + oy + "px + env(safe-area-inset-bottom,0px));";
     var pnV = top ? "top:" + (oy + 64) + "px;" : "bottom:" + (oy + 68) + "px;";
     return '' +
       '.dp-root{--dpm:' + safeColor(D.colorMain, "#22c4b2") + ';--dpa:' + safeColor(D.colorAccent, "#ef7b84") + ';font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif}' +
@@ -94,8 +95,19 @@
       '.dp-inline h2{margin:0;color:var(--dpm);font-weight:600;font-size:24px;line-height:1.3}.dp-inline p{margin:4px 0 14px;font-size:14px}' +
       '.dp-inline form{display:flex;gap:10px;max-width:620px}.dp-inline input{flex:1;min-width:0;border:1px solid #e6d9d2;background:#fff;border-radius:6px;padding:12px 14px;font:14px Poppins,system-ui,sans-serif;color:#685f52;outline:none}' +
       '.dp-inline .go{background:var(--dpa);color:#fff;border:0;border-radius:6px;padding:0 20px;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer}.dp-inline .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}' +
-      '@media(max-width:760px){.dp-inline{grid-template-columns:1fr;padding:22px;margin:24px 12px}.dp-inline .ico{width:64px;height:64px;font-size:32px}}' +
-      '@media(max-width:480px){.dp-pn{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}.dp-teaser{max-width:calc(100vw - 30px)}}';
+      /* mobil: kompaktný banner – ikona a nadpis v jednom riadku, pole a tlačidlo pod sebou, návrhy ako posuvný riadok */
+      '@media(max-width:760px){.dp-inline{grid-template-columns:auto 1fr;gap:10px 14px;padding:18px 16px;margin:20px 12px;border-radius:16px}' +
+      '.dp-inline .bd{display:contents}.dp-inline .ico{width:48px;height:48px;font-size:24px;grid-row:1;grid-column:1;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}' +
+      '.dp-inline h2{grid-row:1;grid-column:2;font-size:19px;line-height:1.25}.dp-inline p,.dp-inline form,.dp-inline .chips{grid-column:1/-1}.dp-inline p{margin:0;font-size:13.5px;line-height:1.45}' +
+      '.dp-inline form{flex-direction:column;max-width:none;gap:8px}.dp-inline input{font-size:16px;padding:13px 14px}.dp-inline .go{width:100%;padding:13px 20px;border-radius:8px}' +
+      '.dp-inline .chips{flex-wrap:nowrap;overflow-x:auto;margin:2px -16px 0;padding:2px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.dp-inline .chips::-webkit-scrollbar{display:none}.dp-inline .chips .dp-chip{flex:none;white-space:nowrap}}' +
+      /* mobil: chat na celú obrazovku, písmo 16 px v poli (iPhone nepribližuje), bezpečné okraje, návrhy v jednom riadku */
+      '@media(max-width:480px){.dp-pn{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0;border:0}' +
+      '.dp-teaser{max-width:calc(100vw - 30px)}.dp-fab{padding:11px 16px 11px 12px;font-size:13.5px}.dp-pn.open~.dp-fab{display:none}' +
+      '.dp-h{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px))}.dp-h button{padding:10px 12px;font-size:15px}' +
+      '.dp-m{max-width:92%;font-size:14px}.dp-rc img{width:72px;height:72px}.dp-rc .kup{padding:7px 12px}' +
+      '.dp-q{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.dp-q::-webkit-scrollbar{display:none}.dp-chip{flex:none;white-space:nowrap;padding:7px 13px}' +
+      '.dp-f input{font-size:16px;padding:11px 14px}.dp-f button{padding:0 18px}.dp-note{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}';
   }
 
   /* ---------- chat ---------- */
@@ -221,7 +233,7 @@
     try { anchor = I.selector ? document.querySelector(I.selector) : null; } catch (e) { anchor = null; }
     if (!anchor) return;
     var box = el("section", "dp-root dp-inline");
-    box.innerHTML = '<div class="ico" aria-hidden="true">🎁</div><div><h2></h2><p></p><form autocomplete="off"><input aria-label="Pre koho hľadáte darček" placeholder="Napr. darček pre 8-ročné dievča, ktoré rado tvorí…"><button class="go">Poradiť</button></form><div class="chips"></div></div>';
+    box.innerHTML = '<div class="ico" aria-hidden="true">🎁</div><div class="bd"><h2></h2><p></p><form autocomplete="off"><input aria-label="Pre koho hľadáte darček" placeholder="Napr. darček pre 8-ročné dievča, ktoré rado tvorí…"><button class="go">Poradiť</button></form><div class="chips"></div></div>';
     box.querySelector("h2").textContent = I.title; box.querySelector("p").textContent = I.text;
     chips(box.querySelector(".chips"), cfg.quick);
     box.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); var i = box.querySelector("input"); var v = i.value; i.value = ""; ask(v); });
