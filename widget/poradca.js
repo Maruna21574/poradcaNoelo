@@ -100,7 +100,7 @@
       '.dp-inline .bd{display:contents}.dp-inline .ico{width:44px;height:44px;font-size:22px;grid-row:1/3;grid-column:1;align-self:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}' +
       '.dp-inline h2{grid-row:1;grid-column:2;font-size:16px;line-height:1.25;align-self:end}.dp-inline p{grid-row:2;grid-column:2;margin:0;font-size:12.5px;line-height:1.4;align-self:start}' +
       '.dp-inline form,.dp-inline .chips{grid-column:1/-1}' +
-      '.dp-inline form{flex-direction:column;max-width:none;width:100%;gap:8px}.dp-inline input{width:100%;max-width:100%;font-size:16px;padding:13px 14px}.dp-inline .go{width:100%;padding:13px 20px;border-radius:8px}' +
+      '.dp-inline form{flex-direction:column;max-width:none;width:100%;gap:8px;margin-top:10px}.dp-inline input{width:100%;max-width:100%;font-size:16px;padding:8px 14px;height:40px;line-height:1.2}.dp-inline .go{width:100%;padding:0 20px;height:40px;border-radius:8px}' +
       '.dp-inline .chips{flex-wrap:wrap;gap:6px;margin:2px 0 0;min-width:0}.dp-inline .chips .dp-chip{font-size:12px;padding:6px 11px;max-width:100%;overflow-wrap:anywhere;text-align:left}}' +
       /* mobil: chat na celú obrazovku, písmo 16 px v poli (iPhone nepribližuje), bezpečné okraje, návrhy v jednom riadku */
       '@media(max-width:480px){.dp-pn{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0;border:0}' +
